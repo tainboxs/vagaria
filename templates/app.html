@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vagaria — Agente de Carreira IA &amp; Otimização ATS</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='vagaria-favicon.svg') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="Vagaria — Voltar para a página inicial">
+        <img src="{{ url_for('static', filename='vagaria-favicon.svg') }}" alt="Vagaria" class="brand-logo" width="40" height="40" />
+        <span class="brand-text">
+          <span class="brand-name">Vagaria</span>
+          <span class="brand-slogan">Agente de Carreira IA &amp; Otimização ATS</span>
+        </span>
+      </a>
+
+      <div class="ats-toolbar">
+        <a href="/" class="btn btn-secondary">Voltar ao Início</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <div class="container">
+      <div class="app-intro">
+        <div>
+          <span class="badge-pink">
+            <span class="badge-pink-dot" aria-hidden="true"></span>
+            Gemini 3.5 Flash-Lite • Diagnóstico • Busca Direta &amp; Padrão ATS
+          </span>
+          <h1>Analisador de Carreira, Vagas &amp; Currículo ATS</h1>
+          <p>Envie seu currículo em PDF ou Word (.docx) e, se desejar, cole a descrição da vaga alvo para receber diagnóstico, atalhos de vagas e currículo ATS pronto para baixar.</p>
+        </div>
+        <button type="button" id="btn-exemplo" class="btn btn-soft">Preencher exemplo de currículo</button>
+      </div>
+
+      <section class="workspace-card" aria-label="Formulário de análise">
+        <form id="analise-form">
+          <div class="inputs-grid">
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="arquivo-curriculo" class="field-label">1. Seu Currículo Original (PDF ou DOCX)</label>
+                <span class="badge-green">Obrigatório</span>
+              </div>
+
+              <div id="upload-dropzone" class="upload-dropzone">
+                <input
+                  type="file"
+                  id="arquivo-curriculo"
+                  name="arquivo"
+                  class="upload-input"
+                  accept=".pdf,.docx"
+                />
+
+                <div class="upload-prompt">
+                  <div class="upload-icon-wrap" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="17 8 12 3 7 8" />
+                      <line x1="12" y1="3" x2="12" y2="15" />
+                    </svg>
+                  </div>
+                  <p class="upload-title">Arraste e solte seu currículo aqui ou clique para selecionar</p>
+                  <p class="upload-subtitle">Extração automática de texto direto do arquivo no servidor</p>
+                  <div class="upload-formats">
+                    <span class="badge-green">.PDF</span>
+                    <span class="badge-pink">.DOCX</span>
+                  </div>
+                </div>
+
+                <div class="upload-selected-card">
+                  <div class="upload-file-meta">
+                    <div id="upload-file-name" class="upload-file-name">curriculo.pdf</div>
+                    <div id="upload-file-size" class="upload-file-size">0 KB</div>
+                  </div>
+                  <button type="button" id="btn-remover-arquivo" class="btn btn-soft">Remover</button>
+                </div>
+              </div>
+
+              <details id="paste-fallback" class="paste-fallback">
+                <summary>
+                  <span>Ou colar o texto do currículo manualmente (alternativa)</span>
+                  <span style="color: var(--pink-strong); font-size: 0.8rem;">Expandir ▾</span>
+                </summary>
+                <textarea
+                  id="curriculo"
+                  name="curriculo"
+                  class="field-textarea"
+                  placeholder="Caso prefira, cole aqui o texto completo do seu currículo atual..."
+                ></textarea>
+                <div class="field-helper" style="margin-top: 6px;">
+                  <span>Usado apenas se nenhum arquivo PDF/DOCX estiver anexado.</span>
+                  <span id="curriculo-count">0 caracteres</span>
+                </div>
+              </details>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="vaga" class="field-label">2. Descrição da Vaga Alvo</label>
+                <span class="field-optional">Opcional • Foco no ATS</span>
+              </div>
+              <textarea
+                id="vaga"
+                name="vaga"
+                class="field-textarea"
+                placeholder="Cole aqui os requisitos e responsabilidades da vaga desejada para diagnóstico de lacunas e alinhamento de palavras-chave do currículo ATS..."
+              ></textarea>
+              <div class="field-helper">
+                <span>Usada apenas no diagnóstico de aderência/lacunas e na otimização ATS (a busca de vagas sempre usa seu currículo real).</span>
+                <span id="vaga-count">0 caracteres</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <span class="anti-hallucination-note">
+              <svg class="icon-pink" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+              Trava anti-alucinação ativa: apenas fatos do seu currículo serão usados.
+            </span>
+
+            <button type="submit" id="btn-analisar" class="btn btn-primary btn-lg">
+              Analisar, Buscar Vagas e Otimizar Currículo
+            </button>
+          </div>
+        </form>
+
+        <div id="error-box" class="alert-box alert-error" role="alert">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;margin-top:2px;">
+            <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span id="error-message"></span>
+        </div>
+
+        <div id="loading-panel" class="loading-panel" aria-live="polite">
+          <div class="spinner" aria-hidden="true"></div>
+          <strong style="color: var(--green-950); display: block; margin-bottom: 6px;">
+            Analisando currículo e gerando otimização ATS...
+          </strong>
+          <span style="color: var(--text-muted); font-size: 0.92rem;">
+            O Gemini 3.5 Flash-Lite está avaliando seu perfil, gerando strings booleanas, preparando os links diretos de busca e estruturando seu currículo ATS. Isso pode levar alguns segundos.
+          </span>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section id="results-section" class="results-section" aria-label="Resultados da análise">
+        <!-- 1. Diagnóstico -->
+        <article id="panel-diagnostico" class="result-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg class="icon-green" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+              Diagnóstico de Carreira &amp; ATS
+            </h2>
+            <span id="cargo-alvo-badge" class="badge-pink"></span>
+          </div>
+
+          <div class="diag-grid">
+            <div class="diag-box">
+              <h3>
+                <svg class="icon-green" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                Pontos Fortes Identificados
+              </h3>
+              <ul id="pontos-fortes-list" class="diag-list"></ul>
+            </div>
+
+            <div class="diag-box">
+              <h3>
+                <svg class="icon-pink" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                Lacunas Técnicas &amp; Atenção
+              </h3>
+              <ul id="lacunas-list" class="diag-list"></ul>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="margin: 0 0 10px; font-size: 1rem; color: var(--green-950);">
+              Strings de Busca Booleanas (Baseadas no Currículo Original)
+            </h3>
+            <div id="booleanas-list" class="boolean-list"></div>
+          </div>
+        </article>
+
+        <!-- 2. Busca Direta por 3 Trilhas -->
+        <article id="panel-vagas" class="result-panel">
+          <div class="panel-header">
+            <h2 class="panel-title">
+              <svg class="icon-green" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              Busca Direta de Vagas para seu Perfil
+            </h2>
+            <span id="vagas-count-badge" class="badge-green">3 trilhas compatíveis</span>
+          </div>
+
+          <p class="tracks-intro">
+            Estes cargos e botões de busca são gerados <strong>exclusivamente com base nas competências, formação e experiências do seu currículo original</strong>, mesmo quando uma Vaga Alvo é informada.
+          </p>
+
+          <div id="tracks-grid" class="tracks-grid"></div>
+        </article>
+
+        <!-- 3. Currículo Otimizado ATS -->
+        <article id="panel-curriculo" class="result-panel">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">
+                <svg class="icon-green" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                </svg>
+                Currículo Otimizado (Padrão ATS)
+              </h2>
+            </div>
+
+            <div class="ats-toolbar">
+              <button type="button" id="btn-copiar-cv" class="btn btn-secondary">
+                Copiar Texto
+              </button>
+            </div>
+          </div>
+
+          <div class="ats-paper-wrapper">
+            <div id="ats-sheet" class="ats-sheet" aria-label="Pré-visualização do currículo padrão ATS"></div>
+          </div>
+
+          <div class="ats-download-bar">
+            <span class="anti-hallucination-note">
+              Revise seu currículo na folha acima antes de baixar. Formato limpo de 1 coluna, compatível com robôs ATS.
+            </span>
+            <div class="ats-download-actions">
+              <button type="button" id="btn-baixar-pdf" class="btn btn-primary">
+                Baixar em PDF
+              </button>
+              <button type="button" id="btn-baixar-docx" class="btn btn-secondary">
+                Baixar em Word (.docx)
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Vagaria</strong> — Agente de Carreira IA &amp; Otimização ATS</span>
+      <span>Formato limpo de 1 coluna compatível com Gupy, Greenhouse e Lever</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

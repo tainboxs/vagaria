@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="vLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#065F46" />
+    </linearGradient>
+    <linearGradient id="vRightGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#064E3B" />
+      <stop offset="55%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="leafGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#6EE7B7" />
+    </linearGradient>
+  </defs>
+
+  
+  <circle cx="32" cy="32" r="30" fill="#ECFDF5" />
+
+  
+  <path d="M13 18 L24 18 L34 45 L25 49 Z" fill="url(#vLeftGrad)" />
+
+  
+  <path d="M25 49 L43 18 L38 14 L53 10 L51 25 L46 21 L33 48 Z" fill="url(#vRightGrad)" />
+
+  
+  <path d="M14 35 C17 44 28 45 41 31 C30 41 19 41 16 33 Z" fill="#047857" />
+
+  
+  <path d="M18 33 C17 24 24 20 30 21 C30 28 25 34 18 33 Z" fill="url(#leafGrad)" stroke="#ECFDF5" stroke-width="1.2" />
+  <path d="M19 32 Q24 27 28 22" fill="none" stroke="#ECFDF5" stroke-width="1.2" stroke-linecap="round" />
+
+  
+  <path d="M35 13 Q35 18 40 18 Q35 18 35 23 Q35 18 30 18 Q35 18 35 13 Z" fill="#F47280" />
+
+  
+  <path d="M47 36 Q47 39.5 50.5 39.5 Q47 39.5 47 43 Q47 39.5 43.5 39.5 Q47 39.5 47 36 Z" fill="#F47280" />
+</svg>
