@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,11 +11,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
 </head>
+
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="/" class="brand" aria-label="Vagaria — Agente de Carreira IA &amp; Otimização ATS">
-        <img src="{{ url_for('static', filename='vagaria-favicon.svg') }}" alt="Vagaria" class="brand-logo" width="40" height="40" />
+        <img src="{{ url_for('static', filename='vagaria-favicon.svg') }}" alt="Vagaria" class="brand-logo" width="40"
+          height="40" />
         <span class="brand-text">
           <span class="brand-name">Vagaria</span>
           <span class="brand-slogan">Agente de Carreira IA &amp; Otimização ATS</span>
@@ -44,14 +47,18 @@
             Passe pelos filtros de <span>ATS</span> e encontre vagas reais com a sua experiência verdadeira
           </h1>
           <p class="hero-subtitle">
-            Nosso agente de IA analisa seu currículo, identifica pontos fortes e lacunas, busca oportunidades abertas na Gupy, Greenhouse, Lever e portais do Brasil, e reescreve seu currículo no formato exato que os recrutadores aprovam — sem inventar uma única linha.
+            Nosso agente de IA analisa seu currículo, identifica pontos fortes e lacunas, busca oportunidades abertas na
+            Gupy, Greenhouse, Lever e portais do Brasil, e reescreve seu currículo no formato exato que os recrutadores
+            aprovam — sem inventar uma única linha.
           </p>
 
           <div class="hero-actions">
             <a href="/app" class="btn btn-primary btn-lg">
               Analisar Meu Currículo Agora
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
               </svg>
             </a>
             <a href="#como-funciona" class="btn btn-secondary btn-lg">Ver Como Funciona</a>
@@ -59,19 +66,22 @@
 
           <div class="hero-trust">
             <span class="hero-trust-item">
-              <svg class="icon-green" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="icon-green" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M20 6 9 17l-5-5" />
               </svg>
               Links reais via Google Search
             </span>
             <span class="hero-trust-item">
-              <svg class="icon-pink" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="icon-pink" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
               Regra estrita anti-alucinação
             </span>
             <span class="hero-trust-item">
-              <svg class="icon-green" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="icon-green" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                 <polyline points="14 2 14 8 20 8" />
               </svg>
@@ -83,12 +93,12 @@
         <aside class="hero-card" aria-label="Resumo do que o agente entrega">
           <div class="hero-card-header">
             <h2 class="hero-card-title">Entrega completa em segundos</h2>
-            <span class="badge-green">Gemini 3.5 + Web</span>
           </div>
           <div class="mini-metric-list">
             <div class="mini-metric">
               <div class="mini-metric-label">1. Diagnóstico &amp; Booleanas</div>
-              <div class="mini-metric-value">Pontos fortes, lacunas técnicas e strings prontas para LinkedIn e Gupy.</div>
+              <div class="mini-metric-value">Pontos fortes, lacunas técnicas e strings prontas para LinkedIn e Gupy.
+              </div>
             </div>
             <div class="mini-metric">
               <div class="mini-metric-label">2. Vagas Reais Abertas</div>
@@ -113,7 +123,8 @@
           </span>
           <h2 class="section-title">Como funciona em 3 passos simples</h2>
           <p class="section-desc">
-            Sem formulários intermináveis. Cole sua trajetória atual e deixe o agente estruturar sua estratégia de candidatura.
+            Sem formulários intermináveis. Cole sua trajetória atual e deixe o agente estruturar sua estratégia de
+            candidatura.
           </p>
         </div>
 
@@ -122,7 +133,8 @@
             <div class="step-number">1</div>
             <h3>Cole seu currículo (e a vaga, se quiser)</h3>
             <p>
-              Insira o texto do seu currículo original. Se tiver uma vaga alvo específica, cole a descrição dela — ou deixe em branco para buscar oportunidades gerais para o seu perfil.
+              Insira o texto do seu currículo original. Se tiver uma vaga alvo específica, cole a descrição dela — ou
+              deixe em branco para buscar oportunidades gerais para o seu perfil.
             </p>
           </article>
 
@@ -130,7 +142,8 @@
             <div class="step-number">2</div>
             <h3>Diagnóstico + Busca Real na Web</h3>
             <p>
-              O agente mapeia seus diferenciais, aponta lacunas técnicas reais, cria strings booleanas e pesquisa vagas abertas com links verificados na internet.
+              O agente mapeia seus diferenciais, aponta lacunas técnicas reais, cria strings booleanas e pesquisa vagas
+              abertas com links verificados na internet.
             </p>
           </article>
 
@@ -138,7 +151,8 @@
             <div class="step-number">3</div>
             <h3>Baixe o PDF otimizado para ATS</h3>
             <p>
-              Receba seu currículo reescrito em 1 coluna, sem gráficos que confundem robôs, preservando 100% da sua história real, pronto para baixar em PDF.
+              Receba seu currículo reescrito em 1 coluna, sem gráficos que confundem robôs, preservando 100% da sua
+              história real, pronto para baixar em PDF.
             </p>
           </article>
         </div>
@@ -152,7 +166,8 @@
           <span class="badge-green">Sem inventar experiências</span>
           <h2 class="section-title">Antes e Depois: Otimização real para ATS</h2>
           <p class="section-desc">
-            Veja como o agente transforma descrições vagas em tópicos rastreáveis por sistemas de triagem mantendo apenas fatos verdadeiros do candidato.
+            Veja como o agente transforma descrições vagas em tópicos rastreáveis por sistemas de triagem mantendo
+            apenas fatos verdadeiros do candidato.
           </p>
         </div>
 
@@ -165,7 +180,8 @@
             <div class="compare-sample">
               <h4>Sobre mim</h4>
               <p>
-                Sou uma pessoa dedicada da área de dados buscando oportunidade. Já trabalhei com planilhas e fiz alguns scripts para ajudar o time.
+                Sou uma pessoa dedicada da área de dados buscando oportunidade. Já trabalhei com planilhas e fiz alguns
+                scripts para ajudar o time.
               </p>
               <h4>Experiência — Analista Júnior (2023 - atual)</h4>
               <ul>
@@ -175,7 +191,8 @@
               </ul>
             </div>
             <p class="compare-note">
-              Problema: termos genéricos ("mexia", "ajudava") e layout multi-coluna fazem robôs ATS descartarem o perfil antes do recrutador ler.
+              Problema: termos genéricos ("mexia", "ajudava") e layout multi-coluna fazem robôs ATS descartarem o perfil
+              antes do recrutador ler.
             </p>
           </div>
 
@@ -187,16 +204,19 @@
             <div class="compare-sample">
               <h4>RESUMO PROFISSIONAL</h4>
               <p>
-                Analista de Dados Júnior com experiência prática em automação de relatórios comerciais, consultas SQL e scripts em Python aplicados à análise de indicadores.
+                Analista de Dados Júnior com experiência prática em automação de relatórios comerciais, consultas SQL e
+                scripts em Python aplicados à análise de indicadores.
               </p>
               <h4>EXPERIÊNCIA E PROJETOS</h4>
               <ul>
-                <li>Desenvolvimento de relatórios gerenciais semanais para a equipe comercial utilizando planilhas estruturadas e extração de dados via SQL.</li>
+                <li>Desenvolvimento de relatórios gerenciais semanais para a equipe comercial utilizando planilhas
+                  estruturadas e extração de dados via SQL.</li>
                 <li>Criação de scripts em Python para tratamento e consolidação de bases de dados recorrentes.</li>
               </ul>
             </div>
             <p class="compare-note">
-              Resultado: mesmas vivências reais (Python, SQL, planilhas e relatórios comerciais), agora com terminologia precisa e estrutura de 1 coluna lida por Gupy, Greenhouse e Lever.
+              Resultado: mesmas vivências reais (Python, SQL, planilhas e relatórios comerciais), agora com terminologia
+              precisa e estrutura de 1 coluna lida por Gupy, Greenhouse e Lever.
             </p>
           </div>
         </div>
@@ -224,7 +244,9 @@
               <span class="faq-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="faq-answer">
-              Não. O prompt do sistema contém uma trava obrigatória anti-alucinação: o modelo é proibido de criar ou presumir experiências, ferramentas, datas, cursos ou métricas ausentes no currículo original. Ele apenas reorganiza e melhora a clareza do que você realmente já fez.
+              Não. O prompt do sistema contém uma trava obrigatória anti-alucinação: o modelo é proibido de criar ou
+              presumir experiências, ferramentas, datas, cursos ou métricas ausentes no currículo original. Ele apenas
+              reorganiza e melhora a clareza do que você realmente já fez.
             </div>
           </div>
 
@@ -234,7 +256,9 @@
               <span class="faq-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="faq-answer">
-              Todas as vagas buscadas usam pesquisa web em tempo real (Google Search Grounding) integrada ao Gemini 3.5 Flash-Lite, priorizando portais como Gupy, Greenhouse, Lever e portais brasileiros. Além disso, disponibilizamos botões diretos de busca filtrada para LinkedIn, Gupy e Indeed.
+              Todas as vagas buscadas usam pesquisa web em tempo real (Google Search Grounding) integrada ao Gemini 3.5
+              Flash-Lite, priorizando portais como Gupy, Greenhouse, Lever e portais brasileiros. Além disso,
+              disponibilizamos botões diretos de busca filtrada para LinkedIn, Gupy e Indeed.
             </div>
           </div>
 
@@ -244,7 +268,9 @@
               <span class="faq-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="faq-answer">
-              Sistemas ATS (como Gupy, Workday, Greenhouse e Lever) utilizam leitores automáticos de texto. Colunas duplas, gráficos, tabelas complexas e ícones frequentemente embaralham a leitura do robô. O formato de 1 coluna em fundo branco com fonte Arial/Inter garante 100% de legibilidade automática e humana.
+              Sistemas ATS (como Gupy, Workday, Greenhouse e Lever) utilizam leitores automáticos de texto. Colunas
+              duplas, gráficos, tabelas complexas e ícones frequentemente embaralham a leitura do robô. O formato de 1
+              coluna em fundo branco com fonte Arial/Inter garante 100% de legibilidade automática e humana.
             </div>
           </div>
 
@@ -254,7 +280,9 @@
               <span class="faq-chevron" aria-hidden="true">▾</span>
             </button>
             <div class="faq-answer">
-              Não! O campo da vaga alvo é totalmente opcional. Se você deixá-lo em branco, o agente analisa o seu perfil geral, sugere melhorias ATS padrão para sua área e busca vagas abertas compatíveis com a sua experiência atual.
+              Não! O campo da vaga alvo é totalmente opcional. Se você deixá-lo em branco, o agente analisa o seu perfil
+              geral, sugere melhorias ATS padrão para sua área e busca vagas abertas compatíveis com a sua experiência
+              atual.
             </div>
           </div>
         </div>
@@ -284,4 +312,5 @@
 
   <script src="{{ url_for('static', filename='js/landing.js') }}"></script>
 </body>
+
 </html>
